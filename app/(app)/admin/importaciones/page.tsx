@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fecha } from "@/lib/requests";
 import type { PlanStatus } from "@/lib/types";
+import { Actualizaciones } from "@/components/Actualizaciones";
 
 export default async function Importaciones() {
   await requireAdmin();
@@ -24,8 +25,11 @@ export default async function Importaciones() {
   const pendingCopies = ((copies ?? []) as unknown as { id: string; status: PlanStatus; area: { name: string }; year: { year: number } }[]).filter(
     (c) => !withJob.has(c.id),
   );
+  const { data: fuentes } = await s.from("document_sources").select("sha256");
+  const cargadas = new Set((fuentes ?? []).map((f) => f.sha256 as string));
   return (
     <div>
+      <Actualizaciones cargadas={cargadas} />
       {pendingCopies.length > 0 && (
         <section className="mb-6">
           <h2 className="mb-2 text-lg font-bold">Copias de vigencia por revisar y publicar</h2>

@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 VERSION = "2.0.0"
 
 # "UNIDAD N° 1", "UNIDAD NO. 2", "PROYECTO No. 3", "PROYECTO N° 1", "Unidad 1"
-UNIT_RE = r"(UNIDAD|PROYECTO)\s*:?\s*(?:N\s*[°º.]|NO\.?|N[ÚU]MERO|N°|#|N)?\s*[:.]?\s*(\d+)"
+UNIT_RE = r"(UNIDAD|PROYECTO)\s*:?\s*(?:N\s*[°º.;]|NO\.?|N[ÚU]MERO|N°|#|N)?\s*[:.]?\s*(\d+)"
 # Título de unidad/proyecto sin número (ej. "PROYECTO No Sembrando Valores")
 UNIT_NONUM_RE = r"^(UNIDAD|PROYECTO)\s*:?\s*(?:N\s*[°º.]|NO\.?|N°)\s*:?\s*([^\d\s].*)$"
 

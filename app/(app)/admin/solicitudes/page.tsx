@@ -5,7 +5,7 @@ import { contextOf, fecha, listRequests } from "@/lib/requests";
 
 const MSG: Record<string, string> = { aprobar: "Solicitud aprobada y publicada.", rechazar: "Solicitud rechazada; se notificó al docente." };
 
-export default async function Solicitudes({ searchParams }: { searchParams: Promise<{ hecho?: string; ver?: string }> }) {
+export default async function Solicitudes({ searchParams }: { searchParams: Promise<{ hecho?: string; ver?: string; actualizacion?: string }> }) {
   await requireAdmin();
   const sp = await searchParams;
   const todas = sp.ver === "todas";
@@ -18,6 +18,11 @@ export default async function Solicitudes({ searchParams }: { searchParams: Prom
           {todas ? "Ver solo pendientes" : "Ver todas"}
         </Link>
       </div>
+      {sp.actualizacion && (
+        <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 font-semibold text-green-800">
+          Se crearon {sp.actualizacion} solicitudes desde el documento actualizado. Ábralas una por una, compare y apruebe o rechace.
+        </p>
+      )}
       {sp.hecho && MSG[sp.hecho] && <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 font-semibold text-green-800">{MSG[sp.hecho]}</p>}
       {list.length === 0 ? (
         <p className="tarjeta text-slate-600">No hay solicitudes {todas ? "" : "pendientes"}.</p>
