@@ -18,3 +18,16 @@ export async function aplicarActualizacion(_: ActionState, formData: FormData): 
   revalidatePath("/", "layout");
   redirect(`/admin/solicitudes?actualizacion=${data}`);
 }
+
+/** Aprueba de una vez todas las solicitudes pendientes creadas desde un mismo documento. */
+export async function aprobarTodasDocumento(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  if (formData.get("confirmo") !== "1") return { error: "Marque la casilla para confirmar que revisó los cambios." };
+  const summary = String(formData.get("summary") ?? "");
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("approve_requests_from_document", { p_summary: summary, p_notes: null });
+  if (error) return { error: error.message.replace(/^.*?ERROR:\s*/, "") };
+  revalidatePath("/", "layout");
+  const r = data as { aprobadas: number; pendientes: number };
+  redirect(`/admin/solicitudes?bloque=${r.aprobadas}&quedan=${r.pendientes}`);
+}
