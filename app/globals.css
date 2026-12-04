@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Identidad visual provisional de MALLAS COMFACOR (se ajusta cuando lleguen el logo y los colores oficiales).
- * Tinta: azul institucional · Sinú: verde azulado de acción · Caña: fibra del sombrero vueltiao (solo en la franja).
+ * Identidad visual de MALLAS COMFACOR, tomada de la fachada de la sede (franjas verticales verde, azul y naranja).
+ * Tinta: azul de la fachada · Acción: verde de la fachada (oscurecido para buen contraste) · Naranja: acento.
  */
 @theme {
-  --color-tinta: #14213d;
-  --color-tinta-suave: #2b3a5c;
-  --color-institucional: #14213d;
-  --color-institucional-claro: #e9eef7;
-  --color-accion: #0b6e6e;
-  --color-accion-oscuro: #085454;
-  --color-sinu-claro: #e3f1f0;
-  --color-cana: #e8dcc0;
+  --color-tinta: #1a438c;
+  --color-tinta-suave: #2e5bae;
+  --color-institucional: #1e4fa3;
+  --color-institucional-claro: #e8effa;
+  --color-accion: #23803a;
+  --color-accion-oscuro: #1b6a2f;
+  --color-sinu-claro: #e6f4ea;
+  --color-cana: #f29a1f;
+  --color-naranja: #f29a1f;
+  --color-naranja-claro: #fdf0dc;
+  --color-verde-fachada: #2e9e4a;
+  --color-azul-fachada: #1e4fa3;
   --color-papel: #f5f7fa;
   --color-linea: #d9dee7;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -22,7 +26,7 @@
 html { font-size: 16px; }
 body { @apply bg-papel text-slate-900 antialiased; font-feature-settings: "kern"; }
 h1, h2, h3 { letter-spacing: -0.01em; text-wrap: balance; }
-:focus-visible { outline: 3px solid #0b6e6e; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #f29a1f; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 min-h-11 font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
@@ -36,15 +40,13 @@ h1, h2, h3 { letter-spacing: -0.01em; text-wrap: balance; }
 @utility texto-celda { white-space: pre-wrap; overflow-wrap: anywhere; }
 @utility condensada { font-family: var(--font-condensed); }
 
-/* Franja tejida inspirada en las "pintas" del sombrero vueltiao (Córdoba) */
-@utility franja-vueltiao {
+/* Franja de rayas verticales verde, azul y naranja, como la fachada de la sede */
+@utility franja-fachada {
   height: 10px;
-  background-color: var(--color-cana);
-  background-image:
-    linear-gradient(135deg, var(--color-tinta) 25%, transparent 25%),
-    linear-gradient(225deg, var(--color-tinta) 25%, transparent 25%),
-    linear-gradient(315deg, var(--color-tinta) 25%, transparent 25%),
-    linear-gradient(45deg, var(--color-tinta) 25%, transparent 25%);
-  background-size: 20px 10px;
-  background-position: 0 0, 0 0, 10px 0, 10px 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-verde-fachada) 0 16px,
+    var(--color-azul-fachada) 16px 32px,
+    var(--color-naranja) 32px 48px
+  );
 }

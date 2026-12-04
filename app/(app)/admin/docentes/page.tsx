@@ -4,6 +4,7 @@ import { getAreas } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { actualizarDocente, crearDocente, restablecerClave } from "@/app/actions/admin";
 import type { Profile } from "@/lib/types";
+import { CargaDocentes, type Pendiente } from "@/components/CargaDocentes";
 
 export default async function Docentes() {
   const { profile: me } = await requireAdmin();
@@ -12,6 +13,16 @@ export default async function Docentes() {
   const { data: assigns } = await s.from("teacher_area_assignments").select("teacher_id, area_id, active, grades_attended").is("academic_year_id", null);
   const areas = await getAreas();
   const hasSecret = Boolean(process.env.SUPABASE_SECRET_KEY);
+  const { data: lista } = await s.from("docentes_por_crear").select("id, full_name, email, area_slugs, grades, profile_id").order("full_name");
+  const nombreArea = new Map(areas.map((a) => [a.slug, a.name]));
+  const pendientes: Pendiente[] = (lista ?? []).map((d) => ({
+    id: d.id,
+    full_name: d.full_name,
+    email: d.email,
+    grades: d.grades,
+    creada: Boolean(d.profile_id),
+    areas: ((d.area_slugs as string[]) ?? []).map((x) => nombreArea.get(x) ?? x).join(", "),
+  }));
 
   return (
     <div>
@@ -35,6 +46,13 @@ export default async function Docentes() {
           </div>
         )}
       </section>
+
+      {hasSecret && pendientes.length > 0 && (
+        <section className="tarjeta mb-6 border-l-4 border-l-naranja">
+          <h2 className="mb-1 text-lg font-bold">Docentes de la Asignación Académica 2026</h2>
+          <CargaDocentes pendientes={pendientes} />
+        </section>
+      )}
 
       <ul className="space-y-4">
         {((profiles ?? []) as Profile[]).map((p) => {

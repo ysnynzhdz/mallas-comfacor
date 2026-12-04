@@ -79,7 +79,7 @@ export function AppHeader({ profile, unread }: { profile: Profile; unread: numbe
           </form>
         </div>
       </div>
-      <div className="franja-vueltiao" aria-hidden />
+      <div className="franja-fachada" aria-hidden />
     </header>
   );
 }

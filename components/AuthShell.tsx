@@ -3,7 +3,10 @@ import { Logo } from "@/components/Logo";
 export function AuthShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="grid min-h-screen bg-papel lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <section className="relative hidden flex-col justify-between bg-tinta p-12 text-white lg:flex">
+      <section
+        className="relative hidden flex-col justify-between bg-tinta bg-cover bg-center p-12 text-white lg:flex"
+        style={{ backgroundImage: "linear-gradient(rgba(20,52,110,0.86), rgba(20,52,110,0.92)), url('/fachada.jpg')" }}
+      >
         <div className="flex items-center gap-3">
           <Logo size={48} />
           <span className="leading-tight">
@@ -18,7 +21,7 @@ export function AuthShell({ title, children }: { title: string; children: React.
           <p className="mt-4 text-white/70">De Prejardín a Undécimo. Consulte, compare vigencias y descargue en Word o PDF.</p>
         </div>
         <p className="text-sm text-white/60">Montería, Córdoba</p>
-        <div className="franja-vueltiao absolute inset-x-0 bottom-0" aria-hidden />
+        <div className="franja-fachada absolute inset-x-0 bottom-0" aria-hidden />
       </section>
       <section className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm">
